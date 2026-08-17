@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Site oficial da festa — informações, programação, localização, regras e perguntas frequentes.">
+<title>Festa — Site Oficial</title>
+<style>
+:root{
+  --bg:#0b1020; --card:#141b31; --card2:#1b2440; --text:#f4f7ff;
+  --muted:#aeb8d0; --accent:#8b5cf6; --accent2:#ec4899;
+  --border:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#080b16,#111936 55%,#220d2c);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.container{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(8,11,22,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+nav{display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:20px}
+.logo{font-size:1.3rem;font-weight:800}
+.logo span{color:var(--accent2)}
+.navlinks{display:flex;gap:18px;flex-wrap:wrap}
+.navlinks a{color:var(--muted);font-size:.95rem}
+.navlinks a:hover{color:white}
+.hero{padding:90px 0 70px;text-align:center}
+.badge{display:inline-block;padding:7px 13px;border:1px solid var(--border);border-radius:999px;background:rgba(139,92,246,.12);color:#d8c9ff;margin-bottom:18px}
+h1{font-size:clamp(2.5rem,8vw,5.5rem);line-height:1.02;margin-bottom:18px}
+.gradient{background:linear-gradient(90deg,#c4b5fd,#f9a8d4);-webkit-background-clip:text;color:transparent}
+.hero p{max-width:700px;margin:0 auto 28px;color:var(--muted);font-size:1.1rem}
+.buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 19px;border-radius:12px;font-weight:700;background:linear-gradient(90deg,var(--accent),var(--accent2));border:0;cursor:pointer;color:white}
+.btn.secondary{background:transparent;border:1px solid var(--border)}
+section{padding:65px 0}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:2rem;margin-bottom:7px}
+.section-title p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:rgba(20,27,49,.82);border:1px solid var(--border);border-radius:18px;padding:23px;box-shadow:0 12px 35px rgba(0,0,0,.15)}
+.card h3{margin-bottom:8px}
+.card p{color:var(--muted)}
+.info-value{font-size:1.15rem;font-weight:700;margin-top:5px}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:700px;margin:25px auto}
+.time{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:15px;padding:18px;text-align:center}
+.time strong{display:block;font-size:2rem}
+.time span{font-size:.8rem;color:var(--muted)}
+.timeline{max-width:750px;margin:auto}
+.event{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--border)}
+.event time{font-weight:800;color:#d8c9ff}
+.event p{color:var(--muted)}
+.rules li{margin:10px 0;color:var(--muted);list-style-position:inside}
+.faq{max-width:800px;margin:auto}
+.faq-item{border:1px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden;background:rgba(20,27,49,.7)}
+.question{width:100%;background:none;border:0;color:white;text-align:left;padding:17px 20px;font-weight:700;font-size:1rem;cursor:pointer}
+.answer{display:none;padding:0 20px 18px;color:var(--muted)}
+.faq-item.open .answer{display:block}
+.search{width:100%;max-width:700px;display:block;margin:0 auto 25px;padding:14px 16px;border-radius:12px;border:1px solid var(--border);background:#0d1326;color:white;outline:none}
+.map{width:100%;height:300px;border:0;border-radius:18px;background:#10172b;display:grid;place-items:center;color:var(--muted)}
+footer{border-top:1px solid var(--border);padding:30px 0;text-align:center;color:var(--muted)}
+@media(max-width:750px){
+ .navlinks{display:none}
+ .grid{grid-template-columns:1fr}
+ .countdown{grid-template-columns:repeat(2,1fr)}
+ .event{grid-template-columns:1fr;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#inicio" id="navNome">FESTA<span>.</span></a>
+      <div class="navlinks">
+        <a href="#informacoes">Informações</a>
+        <a href="#programacao">Programação</a>
+        <a href="#local">Local</a>
+        <a href="#regras">Regras</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="badge">🎉 SITE OFICIAL</div>
+    <h1 id="nomeFesta">Minha <span class="gradient">Festa</span></h1>
+    <p id="descricao">Todas as informações importantes reunidas em um só lugar.</p>
+    <div class="buttons">
+      <a class="btn" href="#informacoes">Ver informações</a>
+      <a class="btn secondary" href="#programacao">Ver programação</a>
+    </div>
+    <div class="countdown" aria-label="Contagem regressiva">
+      <div class="time"><strong id="dias">--</strong><span>DIAS</span></div>
+      <div class="time"><strong id="horas">--</strong><span>HORAS</span></div>
+      <div class="time"><strong id="minutos">--</strong><span>MINUTOS</span></div>
+      <div class="time"><strong id="segundos">--</strong><span>SEGUNDOS</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="informacoes">
+  <div class="container">
+    <div class="section-title">
+      <h2>📌 Informações</h2>
+      <p>Confira os dados principais do evento.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>📅 Data</h3><div class="info-value" id="data"></div></div>
+      <div class="card"><h3>🕐 Horário</h3><div class="info-value" id="horario"></div></div>
+      <div class="card"><h3>📍 Local</h3><div class="info-value" id="localNome"></div></div>
+      <div class="card"><h3>👥 Público</h3><div class="info-value" id="publico"></div></div>
+      <div class="card"><h3>🎟️ Entrada</h3><div class="info-value" id="entrada"></div></div>
+      <div class="card"><h3>👕 Dress code</h3><div class="info-value" id="dresscode"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="programacao">
+  <div class="container">
+    <div class="section-title">
+      <h2>🎵 Programação</h2>
+      <p>Veja o que vai acontecer durante a festa.</p>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<section id="local">
+  <div class="container">
+    <div class="section-title">
+      <h2>📍 Como chegar</h2>
+      <p id="endereco"></p>
+    </div>
+    <div class="map">
+      <div>
+        <p style="text-align:center;margin-bottom:12px">📌 Local do evento</p>
+        <a id="mapaLink" class="btn" target="_blank" rel="noopener">Abrir no Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="regras">
+  <div class="container">
+    <div class="section-title">
+      <h2>📋 Regras e informações importantes</h2>
+      <p>Leia antes de participar.</p>
+    </div>
+    <div class="card rules">
+      <ul id="regrasLista"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-title">
+      <h2>❓ Perguntas frequentes</h2>
+      <p>Pesquise ou clique em uma pergunta.</p>
+    </div>
+    <input class="search" id="busca" type="search" placeholder="🔎 Pesquisar nas informações...">
+    <div class="faq" id="faqLista"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <p id="rodape"></p>
+  </div>
+</footer>
+
+<script>
+/*
+  ================================
+  EDITE SOMENTE ESTA ÁREA
+  ================================
+*/
+const festa = {
+  nome: "Festa de Formatura Stars",
+  descricao: "Anos de estudo, noites em claro e infinitas memórias nos trouxeram até aqui. Chegou a hora de celebrar a nossa conquista em uma noite inesquecível, repleta de alegria, música e brindes ao futuro. Vista seu melhor traje e venha comemorar essa vitória com a gente! ",
+  dataTexto: "20 de dezembro de 2026",
+  dataISO: "2026-12-20T19:00:00-03:00",
+  horario: "19h às 02h",
+  local: "Musiva Show",
+  endereco: "Av. Manoel José de Arruda, 4435 - Porto, Cuiabá - MT, 78055-498",
+  publico: "Convidados",
+  entrada: "Gratuita / Convite",
+  dresscode: "Livre",
+  mapa: "https://www.google.com/maps/search/?api=1&query=Musiva",
+  programacao: [
+    ["19:00", "Abertura", "Recepção dos convidados."],
+    ["20:00", "Música", "Início da programação musical."],
+    ["22:00", "Momento principal", "Atração principal da festa."],
+    ["00:00", "Continuação", "Música e confraternização."]
+  ],
+  regras: [
+    "Respeite os demais convidados e a equipe do evento.",
+    "Mantenha o espaço limpo e descarte o lixo nos locais indicados.",
+    "Siga as orientações da organização durante todo o evento.",
+    "Não entre em áreas restritas.",
+    "Menores de idade devem seguir as regras e condições definidas pelos responsáveis e pela organização."
+  ],
+  faq: [
+    ["Preciso levar convite?", "A entrada e saída são livres desde que você tenha o convite dado em mãos."],
+    ["Posso levar acompanhante?", "3-4 Acompanhantes. Familiares são de graça."],
+    ["Haverá comida e bebida?", "Livre para todos e da maior qualidade!"],
+    ["Onde posso estacionar?", "Haverá um estacionamento reservado de 32 vagas ao lado do local. Caso não haja espaço, procure estacionar em outra rua perto"],
+    ["Quem posso procurar se tiver um problema?", "Informe a segurança do local suas dúvidas. Eles saciaram todas!"]
+  ]
+};
+/* FIM DA ÁREA DE CONFIGURAÇÃO */
+
+document.title = festa.nome + " — Site Oficial";
+document.getElementById("navNome").innerHTML = festa.nome.toUpperCase() + "<span>.</span>";
+document.getElementById("nomeFesta").innerHTML = festa.nome.replace(/(\S+)$/, '<span class="gradient">$1</span>');
+document.getElementById("descricao").textContent = festa.descricao;
+document.getElementById("data").textContent = festa.dataTexto;
+document.getElementById("horario").textContent = festa.horario;
+document.getElementById("localNome").textContent = festa.local;
+document.getElementById("publico").textContent = festa.publico;
+document.getElementById("entrada").textContent = festa.entrada;
+document.getElementById("dresscode").textContent = festa.dresscode;
+document.getElementById("endereco").textContent = festa.endereco;
+document.getElementById("mapaLink").href = festa.mapa;
+document.getElementById("rodape").textContent = "© " + new Date().getFullYear() + " — " + festa.nome + " • Site oficial";
+
+const timeline = document.getElementById("timeline");
+festa.programacao.forEach(item => {
+  timeline.innerHTML += `<div class="event"><time>${item[0]}</time><div><h3>${item[1]}</h3><p>${item[2]}</p></div></div>`;
+});
+
+const regras = document.getElementById("regrasLista");
+festa.regras.forEach(regra => regras.innerHTML += `<li>${regra}</li>`);
+
+const faqLista = document.getElementById("faqLista");
+function renderFAQ(filtro="") {
+  faqLista.innerHTML = "";
+  festa.faq.forEach((item, i) => {
+    if ((item[0]+" "+item[1]).toLowerCase().includes(filtro.toLowerCase())) {
+      faqLista.innerHTML += `<div class="faq-item"><button class="question" onclick="this.parentElement.classList.toggle('open')">${item[0]} <span>＋</span></button><div class="answer">${item[1]}</div></div>`;
+    }
+  });
+}
+renderFAQ();
+document.getElementById("busca").addEventListener("input", e => renderFAQ(e.target.value));
+
+function atualizarContagem() {
+  const alvo = new Date(festa.dataISO).getTime();
+  const agora = Date.now();
+  let diff = alvo - agora;
+  if (diff <= 0) {
+    document.getElementById("dias").textContent = "0";
+    document.getElementById("horas").textContent = "0";
+    document.getElementById("minutos").textContent = "0";
+    document.getElementById("segundos").textContent = "0";
+    return;
+  }
+  const d = Math.floor(diff / 86400000); diff %= 86400000;
+  const h = Math.floor(diff / 3600000); diff %= 3600000;
+  const m = Math.floor(diff / 60000); diff %= 60000;
+  const s = Math.floor(diff / 1000);
+  document.getElementById("dias").textContent = d;
+  document.getElementById("horas").textContent = h;
+  document.getElementById("minutos").textContent = m;
+  document.getElementById("segundos").textContent = s;
+}
+atualizarContagem();
+setInterval(atualizarContagem,1000);
+</script>
+</body>
+</html>
